@@ -6,12 +6,36 @@ function Book(title, author, pages, read) {
     this.title = title;
     this.author = author;
     this.pages = pages;
-    this.getInfo = function() {
+    this.getInfo = function () {
         return `${this.title} by ${this.author}, ${this.pages} pages, read=${read}.`;
+    }
+    this.getElement = function () {
+        const bookElement = document.createElement("div");
+
+        const titleElement = document.createElement("cite");
+        titleElement.textContent = this.title;
+        
+        const authorElement = document.createElement("address");
+        const authorLink = document.createElement("a");
+        authorLink.rel = "author";
+        authorLink.href = `/author/${this.author.replace(" ", "-").toLowerCase()}`;
+        authorLink.textContent = this.author;
+        
+        authorElement.appendChild(authorLink);
+        
+        const pagesElement = document.createElement("span");
+        pagesElement.textContent = this.pages;     
+
+        bookElement.appendChild(titleElement);
+        bookElement.appendChild(authorElement);
+        bookElement.appendChild(pagesElement);
+
+        return bookElement;
     }
 }
 
 function addBookToLibrary(book) {
     library.push(book);
+    libraryElement.appendChild(book.getElement());
     console.log(`Pushed ${book.title} to library, total ${library.length} books.`);
 }
