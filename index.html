@@ -16,7 +16,7 @@
     <div id="header">
         <span>Library</span>
         <div>
-            <button class="material-symbols-outlined">
+            <button class="material-symbols-outlined" id="add-book">
                 add_circle
             </button>
             <button class="material-symbols-outlined">
@@ -25,6 +25,35 @@
         </div>
     </div>
     <div id="library"></div>
+
+    <dialog id="add-book">
+        <form>
+            <h1>Add book</h1>
+            <div id="inputs">
+                <label for="title">
+                    Title
+                    <input type="text" id="title" name="title" placeholder="Book title..." required>
+                </label>
+                <label for="author">
+                    Author
+                    <input type="text" id="author" name="author" placeholder="Author name..." required>
+                </label>
+                <label for="pages">
+                    Pages
+                    <input type="number" id="pages" name="pages" placeholder="1" min="1" required>
+                </label>
+                <label for="read">
+                    Read
+                    <input type="checkbox" id="read" name="read" placeholder="false">
+                </label>
+            </div>
+            <div id="buttons">
+                <button type="submit">OK</button>
+                <button type="reset">Reset</button>
+                <button type="button">Cancel</button>
+            </div>
+        </form>
+    </dialog>
 </body>
 
 </html>
