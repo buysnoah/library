@@ -3,7 +3,7 @@
 }
 
 body {
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 
     margin: 0;
     height: 100vh;
@@ -19,11 +19,10 @@ body {
 
     padding: 0 2rem;
 
-    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.250);
+    box-shadow: 0 3px 3px rgba(0, 0, 0, 0.250);
 }
 
 #header span {
-    /* margin: 2rem; */
     font-size: 3rem;
     text-transform: uppercase;
 }
@@ -32,4 +31,45 @@ body {
     display: grid;
 
     padding: 2rem 2rem;
+}
+
+#add-book-dialog {
+    border: none;
+    padding: 0 1rem;
+    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.350);
+}
+
+#add-book-dialog form {
+    display: grid;
+    grid-template-rows: 1fr 1.5fr 1fr;
+    align-items: center;
+}
+
+#add-book-dialog form #inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+#add-book-dialog form #buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+dialog button {
+    font-size: medium;
+    padding: 0.5rem;
+}
+
+input[type="checkbox"] {
+    height: 1rem;
+}
+
+dialog h1 {
+    font-weight: normal;
+}
+
+input {
+    display: block;
 }

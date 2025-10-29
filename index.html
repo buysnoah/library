@@ -16,7 +16,7 @@
     <div id="header">
         <span>Library</span>
         <div>
-            <button class="material-symbols-outlined" id="add-book">
+            <button class="material-symbols-outlined" command="show-modal" commandfor="add-book-dialog">
                 add_circle
             </button>
             <button class="material-symbols-outlined">
@@ -26,7 +26,7 @@
     </div>
     <div id="library"></div>
 
-    <dialog id="add-book">
+    <dialog id="add-book-dialog">
         <form>
             <h1>Add book</h1>
             <div id="inputs">
@@ -50,7 +50,7 @@
             <div id="buttons">
                 <button type="submit">OK</button>
                 <button type="reset">Reset</button>
-                <button type="button">Cancel</button>
+                <button type="button" command="request-close" commandfor="add-book-dialog">Cancel</button>
             </div>
         </form>
     </dialog>
