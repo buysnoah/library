@@ -1,4 +1,5 @@
 const library = [];
+const libraryElement = document.querySelector("#library");
 
 function Book(title, author, pages, read) {
     this.id = crypto.randomUUID();
