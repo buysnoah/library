@@ -7,6 +7,7 @@ function Book(title, author, pages, read) {
     this.title = title;
     this.author = author;
     this.pages = pages;
+    this.read = read;
 }
 
 Book.prototype.getInfo = function () {
@@ -39,16 +40,25 @@ Book.prototype.getElement = function () {
         bookElement.remove();
     });
 
+    const readCheckbox = document.createElement("input");
+    readCheckbox.type = "checkbox";
+    readCheckbox.checked = this.read;
+    readCheckbox.addEventListener("click", e => {
+        this.toggleRead();
+    });
+
+
     bookElement.appendChild(titleElement);
     bookElement.appendChild(authorElement);
     bookElement.appendChild(pagesElement);
     bookElement.appendChild(removeButton);
+    bookElement.appendChild(readCheckbox);
 
     return bookElement;
 }
 
-Book.prototype.toggleRead = function() {
-    this.read = !this.read;
+Book.prototype.toggleRead = function(value) {
+    this.read = value || !this.read;
 }
 
 function addBookToLibrary(book) {
