@@ -16,6 +16,7 @@ Book.prototype.getInfo = function () {
 
 Book.prototype.getElement = function () {
     const bookElement = document.createElement("div");
+    bookElement.classList.add("book");
     bookElement.dataset.id = this.id;
 
     const titleElement = document.createElement("cite");
@@ -33,6 +34,8 @@ Book.prototype.getElement = function () {
     pagesElement.textContent = this.pages;
 
     const removeButton = document.createElement("button");
+    removeButton.classList.add("material-symbols-outlined");
+    removeButton.textContent = "delete";
     removeButton.addEventListener("click", e => {
         const bookIndex = library.findIndex(book => book.id == this.id);
         library.splice(bookIndex, 1);
@@ -42,6 +45,7 @@ Book.prototype.getElement = function () {
 
     const readCheckbox = document.createElement("input");
     readCheckbox.type = "checkbox";
+    readCheckbox.ariaLabel = "Have read this book"
     readCheckbox.checked = this.read;
     readCheckbox.addEventListener("click", e => {
         this.toggleRead();
@@ -51,8 +55,8 @@ Book.prototype.getElement = function () {
     bookElement.appendChild(titleElement);
     bookElement.appendChild(authorElement);
     bookElement.appendChild(pagesElement);
-    bookElement.appendChild(removeButton);
     bookElement.appendChild(readCheckbox);
+    bookElement.appendChild(removeButton);
 
     return bookElement;
 }
