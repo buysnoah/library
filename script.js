@@ -7,32 +7,48 @@ function Book(title, author, pages, read) {
     this.title = title;
     this.author = author;
     this.pages = pages;
-    this.getInfo = function () {
-        return `${this.title} by ${this.author}, ${this.pages} pages, read=${read}.`;
-    }
-    this.getElement = function () {
-        const bookElement = document.createElement("div");
+}
 
-        const titleElement = document.createElement("cite");
-        titleElement.textContent = this.title;
-        
-        const authorElement = document.createElement("address");
-        const authorLink = document.createElement("a");
-        authorLink.rel = "author";
-        authorLink.href = `/author/${this.author.replace(" ", "-").toLowerCase()}`;
-        authorLink.textContent = this.author;
-        
-        authorElement.appendChild(authorLink);
-        
-        const pagesElement = document.createElement("span");
-        pagesElement.textContent = this.pages;     
+Book.prototype.getInfo = function () {
+    return `${this.title} by ${this.author}, ${this.pages} pages, read=${read}.`;
+}
 
-        bookElement.appendChild(titleElement);
-        bookElement.appendChild(authorElement);
-        bookElement.appendChild(pagesElement);
+Book.prototype.getElement = function () {
+    const bookElement = document.createElement("div");
+    bookElement.dataset.id = this.id;
 
-        return bookElement;
-    }
+    const titleElement = document.createElement("cite");
+    titleElement.textContent = this.title;
+
+    const authorElement = document.createElement("address");
+    const authorLink = document.createElement("a");
+    authorLink.rel = "author";
+    authorLink.href = `/author/${this.author.replace(" ", "-").toLowerCase()}`;
+    authorLink.textContent = this.author;
+
+    authorElement.appendChild(authorLink);
+
+    const pagesElement = document.createElement("span");
+    pagesElement.textContent = this.pages;
+
+    const removeButton = document.createElement("button");
+    removeButton.addEventListener("click", e => {
+        const bookIndex = library.findIndex(book => book.id == this.id);
+        library.splice(bookIndex, 1);
+
+        bookElement.remove();
+    });
+
+    bookElement.appendChild(titleElement);
+    bookElement.appendChild(authorElement);
+    bookElement.appendChild(pagesElement);
+    bookElement.appendChild(removeButton);
+
+    return bookElement;
+}
+
+Book.prototype.toggleRead = function() {
+    this.read = !this.read;
 }
 
 function addBookToLibrary(book) {
@@ -43,12 +59,12 @@ function addBookToLibrary(book) {
 
 addBookDialog.addEventListener("submit", e => {
     e.preventDefault();
-    
+
     const formData = new FormData(e.target);
     const formEntries = Object.fromEntries(formData.entries());
 
     console.log(formEntries);
-    
+
     const book = new Book(
         formEntries.title, formEntries.author, formEntries.pages, !!formEntries.read
     )
